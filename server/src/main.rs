@@ -13,6 +13,8 @@ use libp2p_webrtc as webrtc;
 use rand::thread_rng;
 use std::time::Duration;
 
+const PEER_ADDR_PATH: &str = "peer_address.txt";
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     tracing_subscriber::fmt()
@@ -58,6 +60,7 @@ async fn main() -> anyhow::Result<()> {
 
     let addr = address.with(Protocol::P2p(*swarm.local_peer_id()));
     tracing::info!("Peer address: {addr}");
+    tokio::fs::write("peer_address.txt", addr.to_string()).await?;
 
     loop {
         tokio::select! {

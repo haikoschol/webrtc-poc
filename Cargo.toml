@@ -13,8 +13,10 @@ tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
 
 axum = "0.7.5"
-libp2p = { git = "https://github.com/libp2p/rust-libp2p.git", tag="v0.56.0", features = ["ed25519", "macros", "ping", "tokio"] }
-libp2p-webrtc = { git = "https://github.com/libp2p/rust-libp2p.git", tag="v0.56.0", features = ["tokio"] }
+#libp2p = { git = "https://github.com/libp2p/rust-libp2p.git", tag="v0.56.0", features = ["ed25519", "macros", "ping", "tokio"] }
+libp2p = { path = "../rust-libp2p/libp2p", features = ["ed25519", "macros", "ping", "tokio"] }
+libp2p-webrtc = { path = "../rust-libp2p/transports/webrtc", features = ["tokio"] }
+#libp2p-webrtc = { git = "https://github.com/libp2p/rust-libp2p.git", tag="v0.56.0", features = ["tokio"] }
 libp2p-perf = { git = "https://github.com/libp2p/rust-libp2p.git", tag="v0.56.0" }
 tokio = { version = "1.38", default-features = false }
 tokio-util = { version = "0.7", features = ["compat"] }
