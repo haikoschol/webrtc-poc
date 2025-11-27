@@ -12,7 +12,8 @@ use std::time::Duration;
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     tracing_subscriber::fmt()
-        .with_env_filter("info")
+        .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+        .with_ansi(false)
         .init();
 
     let mut swarm = libp2p::SwarmBuilder::with_new_identity()
@@ -31,7 +32,8 @@ async fn main() -> anyhow::Result<()> {
     let listen_addr = "/ip4/0.0.0.0/udp/0/webrtc-direct".parse()?;
     swarm.listen_on(listen_addr)?;
 
-    let libp2p_endpoint = "/ip4/192.168.68.107/udp/61037/webrtc-direct/certhash/uEiDzv9tyMv739dMGXVGGYXSHaSdAi4voYHnx9mh231zBsQ/p2p/12D3KooWKGByMUM4n4QVjzdRzSQdQjp6jQ578CirizbfsZAF7Jhe";
+    let libp2p_endpoint = std::env::args().nth(1)
+        .ok_or_else(|| anyhow::anyhow!("missing required argument: libp2p_endpoint"))?;
 
     let addr = libp2p_endpoint.parse::<Multiaddr>()?;
     tracing::info!("Dialing {addr}");
