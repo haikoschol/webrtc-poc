@@ -21,3 +21,6 @@ libp2p-webrtc = { path = "../rust-libp2p/transports/webrtc", features = ["tokio"
 libp2p-perf = { git = "https://github.com/libp2p/rust-libp2p.git", tag="v0.56.0" }
 tokio = { version = "1.38", default-features = false, features = ["fs"] }
 tokio-util = { version = "0.7", features = ["compat"] }
+
+[patch.crates-io]
+webrtc = { git = "https://github.com/haikoschol/webrtc.git",  branch = "haiko-dtls-log-keys" }
