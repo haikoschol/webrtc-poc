@@ -4,7 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-litep2p = { path = "../../litep2p", features = ["webrtc"] }
+litep2p = { git = "https://github.com/paritytech/litep2p", branch = "master", features = ["websocket", "webrtc"] }
+#litep2p = { path = "../../litep2p", features = ["webrtc"] }
 #litep2p = { version = "0.12.0", features = ["webrtc"] }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
