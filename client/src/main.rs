@@ -1,3 +1,4 @@
+use std::path::PathBuf;
 use futures::StreamExt;
 use libp2p::{
     core::{muxing::StreamMuxerBox, Transport},
@@ -32,8 +33,13 @@ async fn main() -> anyhow::Result<()> {
     let listen_addr = "/ip4/0.0.0.0/udp/0/webrtc-direct".parse()?;
     swarm.listen_on(listen_addr)?;
 
-    let libp2p_endpoint = std::env::args().nth(1)
-        .ok_or_else(|| anyhow::anyhow!("missing required argument: libp2p_endpoint"))?;
+    let libp2p_endpoint = if let Some(arg) = std::env::args().nth(1) {
+        arg
+    } else {
+        let path: PathBuf = std::env::current_dir()?.join("peer_address.txt");
+        tracing::info!("reading default peer address from {}", path.display());
+        tokio::fs::read_to_string(&path).await?
+    };
 
     let addr = libp2p_endpoint.parse::<Multiaddr>()?;
     tracing::info!("Dialing {addr}");
